@@ -2,6 +2,7 @@
 // Licensed under the MIT License.
 
 using System;
+using System.Collections.Concurrent;
 using System.ComponentModel;
 using System.Runtime.InteropServices;
 using WinRT;
@@ -12,6 +13,10 @@ namespace ABI.Microsoft.UI.Xaml.Data
     internal sealed unsafe class PropertyChangedEventArgsRuntimeClassFactory
     {
         private readonly IObjectReference _obj;
+
+        // Since PropertyChangedEventArgs are immutable and frequently used, we can cache them to reduce overhead.
+        // This is only used when FeatureSwitches.EnablePropertyChangedEventArgsCache is true.
+        private ConcurrentDictionary<string, ObjectReferenceValue> _cachedPropertyChangedEventArgs = new();
 
         public PropertyChangedEventArgsRuntimeClassFactory()
         {
@@ -58,6 +63,15 @@ namespace ABI.Microsoft.UI.Xaml.Data
 
         public ObjectReferenceValue CreateInstance(string name)
         {
+            if (FeatureSwitches.EnablePropertyChangedEventArgsCache)
+            {
+                return _cachedPropertyChangedEventArgs.GetOrAdd(name, (n) => CreateInstanceInternal(n));
+            }
+            return CreateInstanceInternal(name);
+        }
+
+        private ObjectReferenceValue CreateInstanceInternal(string name)
+        { 
             IntPtr __innerInterface = default;
             IntPtr __retval = default;
             try

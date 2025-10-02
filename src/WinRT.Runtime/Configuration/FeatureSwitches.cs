@@ -67,6 +67,11 @@ namespace WinRT
         private const string UseWindowsUIXamlProjectionsPropertyName = "CSWINRT_USE_WINDOWS_UI_XAML_PROJECTIONS";
 
         /// <summary>
+        /// The configuration property name for <see cref="UseWindowsUIXamlProjections"/>.
+        /// </summary>
+        private const string EnablePropertyChangedEventArgsCacheName = "CSWINRT_ENABLE_PROPERTYCHANGEDEVENTARGS_CACHE";
+
+        /// <summary>
         /// The backing field for <see cref="EnableDynamicObjectsSupport"/>.
         /// </summary>
         private static int _enableDynamicObjectsSupport;
@@ -110,6 +115,11 @@ namespace WinRT
         /// The backing field for <see cref="UseWindowsUIXamlProjections"/>.
         /// </summary>
         private static int _useWindowsUIXamlProjections;
+
+        /// <summary>
+        /// The backing field for <see cref="EnablePropertyChangedEventArgsCache"/>.
+        /// </summary>
+        private static int _enablePropertyChangedEventArgsCache;
 
         /// <summary>
         /// Gets a value indicating whether or not projections support for dynamic objects is enabled (defaults to <see langword="true"/>).
@@ -190,6 +200,15 @@ namespace WinRT
         {
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
             get => GetConfigurationValue(UseWindowsUIXamlProjectionsPropertyName, ref _useWindowsUIXamlProjections, false);
+        }
+
+        /// <summary>
+        /// Gets a value indicating whether to cache PropertyChangedEventArgs instances to reduce overhead (defaults to <see langword="true"/>).
+        /// </summary>
+        public static bool EnablePropertyChangedEventArgsCache
+        {
+            [MethodImpl(MethodImplOptions.AggressiveInlining)]
+            get => GetConfigurationValue(EnablePropertyChangedEventArgsCacheName, ref _enablePropertyChangedEventArgsCache, true);
         }
 
         /// <summary>

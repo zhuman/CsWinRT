@@ -122,7 +122,8 @@ namespace ABI.System.ComponentModel
                 finally
                 {
                     MarshalInspectable<object>.DisposeMarshaler(__sender);
-                    MarshalInspectable<object>.DisposeMarshaler(__e);
+                    if (!FeatureSwitches.EnablePropertyChangedEventArgsCache)
+                        MarshalInspectable<object>.DisposeMarshaler(__e);
                 }
             }
         }
